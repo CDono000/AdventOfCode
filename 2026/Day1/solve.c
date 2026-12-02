@@ -1,6 +1,5 @@
 #include <stdio.h>
 
-
 void quick(int* board, const int low, const int high){
     if (low>=high){return;}
     int mid = (low+high)/2;
@@ -43,8 +42,6 @@ int main(){
         }
     }
 
-    inputs[i] = current;
-
     fclose(fp);
 
     quick(inputs, 0, 1965);
@@ -53,7 +50,6 @@ int main(){
 
     // [number, count]
     int counter[3][2] = {{0, -1}, {0, -1}, {0, -1}};
-
     int count = 0;
     current = inputs[0];
 
@@ -88,7 +84,8 @@ int main(){
         }
     }
 
-    printf("\n%d (%d) x %d (%d) x %d (%d) = %d\n", counter[0][0], counter[0][1], counter[1][0], counter[1][1], counter[2][0], counter[2][1], (counter[0][0] * counter[1][0] * counter[2][0]));
+    // Answer is 30132480
+    printf("%d (%d) x %d (%d) x %d (%d) = %d\n", counter[0][0], counter[0][1], counter[1][0], counter[1][1], counter[2][0], counter[2][1], (counter[0][0] * counter[1][0] * counter[2][0]));
     
     // PART 2 - MULTIPLY 3 LEAST COMMON
 
@@ -126,7 +123,8 @@ int main(){
         }
     }
 
-    printf("\n%d (%d) x %d (%d) x %d (%d) = %d\n", counter[0][0], counter[0][1], counter[1][0], counter[1][1], counter[2][0], counter[2][1], (counter[0][0] * counter[1][0] * counter[2][0]));
+    // 13971330
+    printf("%d (%d) x %d (%d) x %d (%d) = %d\n", counter[0][0], counter[0][1], counter[1][0], counter[1][1], counter[2][0], counter[2][1], (counter[0][0] * counter[1][0] * counter[2][0]));
 
     return 0;
 }
