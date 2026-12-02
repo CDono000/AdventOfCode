@@ -13,13 +13,7 @@ int getIndex(char s){
 }
 
 int main(){
-    // Length is 1087
-    char inputs[] = "ogogbrrrbgovgrorgbvvgrrgvbbgggrrgvorrvorvvgoggrbbovgrgvobgboooovbvrgoogvbbvgrrrrbovoorgbovrbvvrbvrorbboovbgrggogrbovbgvrrrrobvovvrvgrvvgbgbggggvbgvbrggoorbvrbvrvgrvoggvbggorbbgroborvrovrvvorvrgogvorgobgggoogggvggrorvbgrvrorgggbvvgbrvbbgoorbvrovvorrorboboooggooovvorborggbboobrroobvbbvvorgggrogrorgovbvbvvroborbrboororbvrgoborvgovorrgvvvgororrbrovbbrvvrbrgoggvvrvvbrbrggrrgvvobggrggvgrororoggbvrbororvgvvovvvvvrrrgvovbvrgbgrggvovogbvgvgrbrorbgogrorrgvbggbgrvgbrgggobggrggrrrgvbobvvrgobgvgobbgrgrrbvbovrorbbvbobvvoboogovvgrobbborovogbggobvrvvgrvogooorrbvrgrorrbvgbgvvbrbrrrrvgvbbovvrbborrrbgrgovrggrvovrvrggvoovboovbvvrbvgrgggovvogrborrvogogbooggvrbbrrovgvgrgogrgbbrvrrrovgvobbvrorrgrvrrovvrvvogbgbgvbroovogobgvrgoggggrbrgrbovobvvgvgborvovbvbbbvoroboobgogorrrbvrvgrvgrvvgvogvogvrgvvgrrorvogvgvgrggrrggvrvvvrvggrrborgrogoroorgrborbooggbrvoorobbvboogrvrvbvobogobbvvgorrvgvvogboroovrbogrvovroggbrbbooroovggvvgroorvgrgboogogorobrggvbgvbvoorbbrvrbvrvgvgrbgvbbovbgvggbrogvgbgbrbovorgvggggrgvvvvrrvroovgvvoogorrgoovoroorrrboogvrobvggorvogrggogoovorvvbbvgrvgrbbrovoororrvvbobvgbvgoogogorbbobgvbbb";
-
-    // char inputs[] = "roygbvroygbvroygbv";
     char cycles[] = "roygbv";
-
-    int n = sizeof(inputs)-1;
 
     int dist = 0;
 
@@ -27,23 +21,24 @@ int main(){
 
     int count[6] = {0, -1, -1, -1, -1, -1};
 
-    int i=0;
-    while (i < n){
-        count[getIndex(inputs[i])] += 1;
+    FILE *fp = fopen("input.txt", "r");
+    char input;
+
+    while ((input = fgetc(fp)) != EOF){
+        count[getIndex(input)] += 1;
         current = getIndex(cycles[dist%6]);
-        target = getIndex(inputs[i]);
+        target = getIndex(input);
         if (current == target){dist += 6;}
         else if (current > target){dist += (6-current)+target;}
         else {dist += target - current;}
-        i++;
     }
     printf("Total Distance: %d\n", dist);
 
     dist = count[0]*6;
     printf("%d ", count[0]);
     int travel = 5;
+    int i;
     for (i=5;i>0;--i){
-        printf("%d ", count[i]);
         if (count[i] >= 0){
             dist += travel+(count[i]*6);
             travel = 5;
