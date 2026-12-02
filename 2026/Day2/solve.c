@@ -24,18 +24,14 @@ int main(){
     FILE *fp = fopen("input.txt", "r");
     char input;
 
+
     while ((input = fgetc(fp)) != EOF){
         count[getIndex(input)] += 1;
-        current = getIndex(cycles[dist%6]);
-        target = getIndex(input);
-        if (current == target){dist += 6;}
-        else if (current > target){dist += (6-current)+target;}
-        else {dist += target - current;}
+        dist += (getIndex(input) - getIndex(cycles[dist%6]) + 5) % 6 + 1;
     }
     printf("Total Distance: %d\n", dist);
 
     dist = count[0]*6;
-    printf("%d ", count[0]);
     int travel = 5;
     int i;
     for (i=5;i>0;--i){
@@ -47,7 +43,7 @@ int main(){
     }
 
     // Not 6512
-    printf("\nMax Distance: %d\n", dist);
+    printf("Max Distance: %d\n", dist);
 
     return 0;
 }
