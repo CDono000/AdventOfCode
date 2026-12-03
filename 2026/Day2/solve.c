@@ -17,8 +17,6 @@ int main(){
 
     int dist = 0;
 
-    int current, target;
-
     int count[6] = {0, -1, -1, -1, -1, -1};
 
     FILE *fp = fopen("input.txt", "r");
