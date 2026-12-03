@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Usage: ./folders.sh COUNT [PREFIX]
+# Usage: ./folders.sh COUNT [PREFIX] [YEAR]
 
 count=$1
 prefix=${2:-folder}
+year=$3
 
 for ((i = 1; i <= count; i++)); do
-    name="${prefix}_${i}"
-    mkdir -p -- "$name"
-    touch -- "$name/$name.txt"
+    name="${prefix}${i}"
+    mkdir -p -- "$year/$name"
+    touch -- "$year/$name/$name.txt"
 done
 
 echo "Processed $count folders."
