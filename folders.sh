@@ -8,7 +8,7 @@ year=$3
 for ((i = 1; i <= count; i++)); do
     name="${prefix}${i}"
     mkdir -p -- "$year/$name"
-    touch -- "$year/$name/$name.txt"
+    touch -- "$year/$name/input.txt"
 done
 
 echo "Processed $count folders."
